@@ -7,4 +7,10 @@ class Auth:
 
 
 class Orders:
-    BASE = "/api/orders"
+    CREATE = "/api/orders"
+    ALL_ORDERS = "/api/orders/all"
+    USER = "/api/orders"
+
+
+class Ingredients:
+    ALL = "/api/ingredients"

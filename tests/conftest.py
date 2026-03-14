@@ -5,6 +5,8 @@ import requests
 from faker import Faker
 
 from clients.auth_client import AuthClient
+from clients.ingredients_client import IngredientsClient
+from clients.orders_client import Order
 from config import BASE_URL
 from models.auth_entities import RegisteredUser, RegisterPayload
 from services.auth_workflow import AuthWorkflow
@@ -32,6 +34,16 @@ def requester(http_session):
 @pytest.fixture(scope="session")
 def auth_client(requester):
     return AuthClient(requester)
+
+
+@pytest.fixture(scope="session")
+def orders_client(requester):
+    return Order(requester)
+
+
+@pytest.fixture(scope="session")
+def ingredients_client(requester):
+    return IngredientsClient(requester)
 
 
 @pytest.fixture(scope="function")
