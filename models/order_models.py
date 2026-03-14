@@ -18,3 +18,17 @@ class AllOrderResponse(ApiModel):
     orders: list[OrderModel]
     total: int
     total_today: int = Field(alias="totalToday")
+
+
+class CreateOrderRequest(ApiModel):
+    ingredients: list[str]
+
+
+class OrderInfo(ApiModel):
+    number: int
+
+
+class CreateOrderResponse(ApiModel):
+    name: str
+    order: OrderInfo
+    success: bool

@@ -1,4 +1,4 @@
-from models.order_models import AllOrderResponse
+from models.order_models import AllOrderResponse, CreateOrderResponse
 
 
 def assert_orders_received(resp):
@@ -7,7 +7,18 @@ def assert_orders_received(resp):
     parsed = AllOrderResponse.model_validate(resp.json())
 
     assert parsed.success is True
-
     assert parsed.orders
+
+    return parsed
+
+
+def assert_order_created(resp):
+    assert resp.status_code == 200
+
+    parsed = CreateOrderResponse.model_validate(resp.json())
+
+    assert parsed.success is True
+    assert parsed.order
+    assert parsed.order.number > 0
 
     return parsed
