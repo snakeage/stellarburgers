@@ -4,6 +4,7 @@ import pytest
 import requests
 from faker import Faker
 
+from assertions.assert_ingredients_contract import assert_ingredients_received
 from clients.auth_client import AuthClient
 from clients.ingredients_client import IngredientsClient
 from clients.orders_client import Order
@@ -80,3 +81,13 @@ def registered_user(auth_client, user_credentials):
 @pytest.fixture
 def auth_workflow(auth_client):
     return AuthWorkflow(auth_client)
+
+
+@pytest.fixture(scope="session")
+def ingredient_ids(ingredients_client):
+    resp = ingredients_client.get_ingredients()
+    parsed = assert_ingredients_received(resp)
+
+    ingredient_ids = [ingredient.id for ingredient in parsed.data[:3]]
+
+    return ingredient_ids
