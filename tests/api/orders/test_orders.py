@@ -21,12 +21,14 @@ class TestOrderApi:
         payload = CreateOrderRequest(ingredients=ingredient_ids)
 
         resp_create = orders_client.create_order(payload, access_token=registered_user.access_token)
-        assert_order_created(resp_create)
+        parsed_create = assert_order_created(resp_create)
 
         resp_user_orders = orders_client.get_user_orders(access_token=registered_user.access_token)
-        assert_orders_received(resp_user_orders)
+        parsed_got = assert_orders_received(resp_user_orders)
+
+        assert any(order.number == parsed_create.order.number for order in parsed_got.orders)
 
     def test_get_users_orders_without_token(self, orders_client):
-        resp_user_orders = orders_client.get_user_orders(access_token=None)
+        resp_user_orders = orders_client.get_user_orders()
 
         assert_error_unauthorized(resp_user_orders)

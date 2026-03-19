@@ -24,11 +24,13 @@ class Order:
             endpoint=Orders.ALL_ORDERS,
         )
 
-    def get_user_orders(self, access_token):
+    def get_user_orders(self, access_token=None):
+        headers = {}
+        if access_token:
+            headers["Authorization"] = access_token
+
         return self.requester.send_request(
             method="GET",
             endpoint=Orders.USER,
-            headers={
-                "Authorization": access_token,
-            },
+            headers=headers or None,
         )

@@ -83,7 +83,7 @@ def auth_workflow(auth_client):
     return AuthWorkflow(auth_client)
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def ingredient_ids(ingredients_client):
     resp = ingredients_client.get_ingredients()
     parsed = assert_ingredients_received(resp)
