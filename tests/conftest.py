@@ -4,7 +4,10 @@ import pytest
 import requests
 from faker import Faker
 
+from assertions.assert_ingredients_contract import assert_ingredients_received
 from clients.auth_client import AuthClient
+from clients.ingredients_client import IngredientsClient
+from clients.orders_client import Order
 from config import BASE_URL
 from models.auth_entities import RegisteredUser, RegisterPayload
 from services.auth_workflow import AuthWorkflow
@@ -32,6 +35,16 @@ def requester(http_session):
 @pytest.fixture(scope="session")
 def auth_client(requester):
     return AuthClient(requester)
+
+
+@pytest.fixture(scope="session")
+def orders_client(requester):
+    return Order(requester)
+
+
+@pytest.fixture(scope="session")
+def ingredients_client(requester):
+    return IngredientsClient(requester)
 
 
 @pytest.fixture(scope="function")
@@ -68,3 +81,13 @@ def registered_user(auth_client, user_credentials):
 @pytest.fixture
 def auth_workflow(auth_client):
     return AuthWorkflow(auth_client)
+
+
+@pytest.fixture
+def ingredient_ids(ingredients_client):
+    resp = ingredients_client.get_ingredients()
+    parsed = assert_ingredients_received(resp)
+
+    ingredient_ids = [ingredient.id for ingredient in parsed.data[:3]]
+
+    return ingredient_ids
